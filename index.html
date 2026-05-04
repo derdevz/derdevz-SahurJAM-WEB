@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramadan Looper</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="gameContainer">
+      <button id="panelToggle" class="panel-toggle" type="button" aria-controls="metaPanel" aria-expanded="false">
+        MENÜ
+      </button>
+      <div id="panelBackdrop" class="panel-backdrop" hidden></div>
+      <aside id="metaPanel" class="meta-panel" aria-hidden="true">
+        <div class="panel-topbar">
+          <div class="panel-title-wrap">
+            <div class="panel-kicker">Servis Paneli</div>
+            <strong>Mutfak Durumu</strong>
+            <p>Turu takip et, guclendirmeleri yonet ve ayarlari buradan duzenle.</p>
+          </div>
+          <button id="panelClose" class="panel-close" type="button" aria-label="Paneli kapat">KAPAT</button>
+        </div>
+        <div class="panel-tabs" role="tablist" aria-label="Menü sekmeleri">
+          <button class="panel-tab is-active" type="button" data-panel-tab="progress" role="tab" aria-selected="true">Durum</button>
+          <button class="panel-tab" type="button" data-panel-tab="upgrades" role="tab" aria-selected="false">Gelisim</button>
+          <button class="panel-tab" type="button" data-panel-tab="controls" role="tab" aria-selected="false">Tuslar</button>
+          <button class="panel-tab" type="button" data-panel-tab="settings" role="tab" aria-selected="false">Ayarlar</button>
+        </div>
+        <div class="panel-section is-active" data-panel-view="progress">
+          <div class="panel-kicker">Genel Durum</div>
+          <div class="meta-stats">
+            <div class="meta-stat"><span>Hurma</span><strong id="hurmaCount">0</strong></div>
+            <div class="meta-stat"><span>En Yüksek Skor</span><strong id="highScore">0</strong></div>
+            <div class="meta-stat"><span>En İyi Kombo</span><strong id="bestCombo">0</strong></div>
+          </div>
+        </div>
+        <div class="panel-section" data-panel-view="upgrades">
+          <div class="panel-kicker">Gelistirmeler</div>
+          <div id="upgradeList" class="upgrade-list"></div>
+        </div>
+        <div class="panel-section" data-panel-view="controls">
+          <div class="panel-kicker">Oynanis Tuslari</div>
+          <div class="guide-list">
+            <div>WASD / yön tuşları: hareket</div>
+            <div>E / Boşluk: dolap, firin ve masa ile etkilesim</div>
+            <div>T: Ramazan sesini cal</div>
+            <div>Escape: oyunu duraklat veya devam ettir</div>
+            <div>Tab: menuyu ac veya kapat</div>
+          </div>
+        </div>
+        <div class="panel-section panel-actions" data-panel-view="settings">
+          <div class="panel-kicker">Oyun Ayarlari</div>
+          <button id="pauseButton" type="button">DURAKLAT</button>
+          <button id="soundButton" type="button">SES: AÇIK</button>
+          <button id="animationsButton" type="button">ANİMASYON: AÇIK</button>
+          <button id="hintsButton" type="button">YARDIM METİNLERİ: AÇIK</button>
+          <button id="resetProgressButton" type="button">İLERLEMEYİ SIFIRLA</button>
+        </div>
+      </aside>
+      <div id="startScreen" class="start-screen">
+        <div class="start-bg"></div>
+        <div class="start-overlay"></div>
+        <div class="start-hologram" aria-hidden="true">
+          <span class="holo-ring holo-ring-a"></span>
+          <span class="holo-ring holo-ring-b"></span>
+          <span class="holo-moon"></span>
+          <span class="holo-minaret holo-minaret-left"></span>
+          <span class="holo-minaret holo-minaret-right"></span>
+          <span class="holo-counter"></span>
+          <span class="holo-oven holo-oven-left"></span>
+          <span class="holo-oven holo-oven-right"></span>
+          <span class="holo-table holo-table-left"></span>
+          <span class="holo-table holo-table-right"></span>
+        </div>
+        <div class="start-transition" aria-hidden="true"></div>
+        <div class="start-content">
+          <div class="start-hero-mark">
+            <span class="start-crescent" aria-hidden="true"></span>
+            <h1 class="start-title">RAMADAN LOOPER</h1>
+          </div>
+          <button id="startButton" class="start-button" type="button">OYUNU BASLAT</button>
+        </div>
+      </div>
+      <canvas id="gameCanvas" width="1024" height="579"></canvas>
+      <div id="hud">
+        <div id="score">Skor: 0</div>
+        <div id="combo"></div>
+        <div id="timer">03:00</div>
+        <div id="cycle">DÖNGÜ: İFTAR</div>
+        <div id="runStats"></div>
+        <div id="orders"></div>
+        <div id="controls"></div>
+        <div id="notifications"></div>
+        <div id="statusOverlay" aria-live="polite"></div>
+      </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
